@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4eb">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Lumora · Light Puzzle">
+  <meta property="og:image" content="https://atillaakdogan.github.io/lumora-site/icon.png">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <title>Lumora · Light Puzzle</title>
+</head>
+<body>
+  <!-- With the app installed the phone opens it directly from this address. This page is for everyone else. -->
+  <main class="legal wrap" style="text-align:center">
+    <img src="../icon.png" alt="" width="112" height="112" style="border-radius:26px">
+    <h1>Lumora</h1>
+    <p id="text">Bugünün bahçesini aydınlatmaya hazır mısın?</p>
+    <a class="button" id="open" href="https://play.google.com/store/apps/details?id=com.atigames.lumora">Oyunu aç</a>
+  </main>
+  <script>
+    const store = 'https://play.google.com/store/apps/details?id=com.atigames.lumora';
+    const open = document.getElementById('open');
+    if (!/^tr\b/i.test(navigator.language)) {
+      document.documentElement.lang = 'en';
+      document.getElementById('text').textContent = 'Ready to light up today’s garden?';
+      open.textContent = 'Open the game';
+    }
+    if (/Android/i.test(navigator.userAgent)) {
+      // Opens the game, or its Play page when the game is not installed.
+      open.href = 'intent://play#Intent;scheme=fenerbahcesi;package=com.atigames.lumora;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+      location.replace(open.href);
+    } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+      // Add the App Store link (id6851337258) here once the game is published there.
+      open.href = 'fenerbahcesi://play';
+    }
+  </script>
+</body>
+</html>
